@@ -1,11 +1,12 @@
 package scoremanager.main;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import bean.Subject;
 import bean.Teacher;
 import bean.TestListStudent;
+import dao.ClassNumDao;
+import dao.StudentDao;
 import dao.SubjectDao;
 import dao.TestDao;
 import jakarta.servlet.annotation.WebServlet;
@@ -33,21 +34,23 @@ public class TestListAction extends Action {
 
 		req.setAttribute("subjectList", subjectList);
 		
-		List<Integer> entYearSet = new ArrayList<>();
+		StudentDao studentDao = new StudentDao();
 
-		entYearSet.add(2022);
-		entYearSet.add(2023);
-		entYearSet.add(2024);
+		List<Integer> entYearSet =
+				studentDao.getEntYearSet(
+						teacher.getSchool()
+				);
 
 		req.setAttribute("ent_year_set", entYearSet);
 
 
 
-		List<String> classNumSet = new ArrayList<>();
+		ClassNumDao classNumDao = new ClassNumDao();
 
-		classNumSet.add("101");
-		classNumSet.add("102");
-		classNumSet.add("103");
+		List<String> classNumSet =
+				classNumDao.filter(
+						teacher.getSchool()
+				);
 
 		req.setAttribute("class_num_set", classNumSet);
 
