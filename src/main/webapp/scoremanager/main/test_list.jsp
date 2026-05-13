@@ -20,7 +20,6 @@
 			<!-- 検索フォーム -->
 			<form action="TestList.action" method="get">
 
-				<!-- 入学年度 -->
 				<label>入学年度</label>
 
 				<select name="f1">
@@ -34,7 +33,6 @@
 
 				</select>
 
-				<!-- クラス -->
 				<label>クラス</label>
 
 				<select name="f2">
@@ -48,7 +46,6 @@
 
 				</select>
 
-				<!-- 科目 -->
 				<label>科目</label>
 
 				<select name="subject">
@@ -62,7 +59,6 @@
 
 				</select>
 
-				<!-- 回数 -->
 				<label>回数</label>
 
 				<select name="count">
@@ -72,7 +68,9 @@
 					<option value="3">3回</option>
 				</select>
 
-				<button type="submit">検索</button>
+				<button type="submit">
+					検索
+				</button>
 
 			</form>
 
@@ -81,37 +79,65 @@
 			<!-- 検索結果 -->
 			<c:if test="${not empty list}">
 
-				<table border="1" class="table">
+				<form action="TestRegistExecute.action" method="post">
 
-					<tr>
-						<th>入学年度</th>
-						<th>クラス</th>
-						<th>学生番号</th>
-						<th>氏名</th>
-						<th>得点</th>
-					</tr>
+					<!-- 検索条件を保持 -->
+					<input type="hidden" name="subject"
+						value="${param.subject}">
 
-					<c:forEach var="s" items="${list}">
+					<input type="hidden" name="count"
+						value="${param.count}">
+
+					<table border="1" class="table">
 
 						<tr>
-							<td>${s.entYear}</td>
-							<td>${s.classNum}</td>
-							<td>${s.no}</td>
-							<td>${s.name}</td>
-							<td>${s.point}</td>
+							<th>入学年度</th>
+							<th>クラス</th>
+							<th>学生番号</th>
+							<th>氏名</th>
+							<th>得点</th>
 						</tr>
 
-					</c:forEach>
+						<c:forEach var="s" items="${list}">
 
-				</table>
+							<tr>
+
+								<td>${s.entYear}</td>
+
+								<td>${s.classNum}</td>
+
+								<td>
+									${s.no}
+
+									<input type="hidden"
+										name="studentNo"
+										value="${s.no}">
+								</td>
+
+								<td>${s.name}</td>
+
+								<td>
+									<input type="text"
+										name="point_${s.no}"
+										value="${s.point}">
+								</td>
+
+							</tr>
+
+						</c:forEach>
+
+					</table>
+
+					<button type="submit" class="btn btn-primary">
+						登録
+					</button>
+
+				</form>
 
 			</c:if>
 
-			<!-- 検索結果0件 -->
 			<c:if test="${empty list}">
-
 				<p>検索結果がありませんでした。</p>
-
 			</c:if>
 
 		</section>

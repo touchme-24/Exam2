@@ -67,4 +67,36 @@ public class TestDao extends Dao {
 
         return list;
     }
+    public void update(
+    		String studentNo,
+    		String schoolCd,
+    		String subjectCd,
+    		int count,
+    		int point
+    ) throws Exception {
+
+    	Connection con = getConnection();
+
+    	String sql =
+    			"UPDATE TEST " +
+    			"SET POINT = ? " +
+    			"WHERE STUDENT_NO = ? " +
+    			"AND SCHOOL_CD = ? " +
+    			"AND SUBJECT_CD = ? " +
+    			"AND NO = ?";
+
+    	PreparedStatement ps =
+    			con.prepareStatement(sql);
+
+    	ps.setInt(1, point);
+    	ps.setString(2, studentNo);
+    	ps.setString(3, schoolCd);
+    	ps.setString(4, subjectCd);
+    	ps.setInt(5, count);
+
+    	ps.executeUpdate();
+
+    	ps.close();
+    	con.close();
+    }
 }
